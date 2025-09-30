@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="output-container" id="outputContainer"></div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const data = JSON.parse(localStorage.getItem('formOutput') || '{}');
+            const container = document.getElementById('outputContainer');
+            if (Object.keys(data).length === 0) {
+                container.innerHTML = '<p>No data found.</p>';
+                return;
+            }
+            container.innerHTML = `
+                <h2>Registration Details</h2>
+                <div class="photo-block">
+                    ${data.photo ? `<img src="${data.photo}" alt="Photo" class="output-photo">` : ''}
+                </div>
+                <div class="output-fields">
+                    <p><strong>Full Name:</strong> ${data.firstName} ${data.middleName} ${data.lastName}</p>
+                    <p><strong>Date of Birth:</strong> ${data.dob}</p>
+                    <p><strong>Birth Location:</strong> ${data.birthLocation}</p>
+                    <p><strong>Sex/Gender:</strong> ${data.gender}</p>
+                    <p><strong>Civil Status:</strong> ${data.civilStatus}</p>
+                    <p><strong>Nationality:</strong> ${data.nationality}</p>
+                    <p><strong>Religion:</strong> ${data.religion}</p>
+                    <p><strong>Contact Number:</strong> ${data.contactNumber}</p>
+                    <p><strong>Email Address:</strong> ${data.email}</p>
+                    <p><strong>Home Address:</strong> ${data.homeAddress}</p>
+                    <p><strong>Emergency Contact:</strong> ${data.emergencyName} (${data.emergencyRelationship}), ${data.emergencyContactNumber}</p>
+                    <p><strong>Username:</strong> ${data.username}</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

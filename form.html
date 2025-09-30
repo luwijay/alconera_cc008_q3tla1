@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="seaweed"></div>
+    <div class="seaweed2"></div>
+    <div class="seaweed3"></div>
+    <div class="seaweed4"></div>
+    <div class="starfish"></div>
+    <div class="starfish2"></div>
+    <div class="shell"></div>
+    <div class="shell2"></div>
+    <div class="coral"></div>
+    <div class="coral2"></div>
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
+    <div class="bubble bubble4"></div>
+    <div class="bubble bubble5"></div>
+
+    <form id="registrationForm" enctype="multipart/form-data">
+        <h2>Registration Form</h2>
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" name="firstName" maxlength="64" required>
+        
+        <label for="middleName">Middle Name:</label>
+        <input type="text" id="middleName" name="middleName" maxlength="64" required>
+        
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" name="lastName" maxlength="64" required>
+        
+        <label for="photo">Photo:</label>
+        <input type="file" id="photo" name="photo" accept="image/*" required>
+        
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+        
+        <label for="birthLocation">Birth Location:</label>
+        <input type="text" id="birthLocation" name="birthLocation" maxlength="64" required>
+        
+        <label>Sex/Gender:</label>
+        <div class="radio-group">
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+        </div>
+        
+        <label for="civilStatus">Civil Status:</label>
+        <select id="civilStatus" name="civilStatus" required>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+        </select>
+        
+        <label for="nationality">Nationality:</label>
+        <input type="text" id="nationality" name="nationality" maxlength="64" required>
+        
+        <label for="religion">Religion:</label>
+        <input type="text" id="religion" name="religion" maxlength="64" required>
+        
+        <label for="contactNumber">Contact Number:</label>
+        <input type="text" id="contactNumber" name="contactNumber" maxlength="20" required pattern="\d{4}-\d{3}-\d{4}" placeholder="0912-345-6789">
+        
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required>
+        
+        <label for="homeAddress">Home Address:</label>
+        <textarea id="homeAddress" name="homeAddress" rows="2" required></textarea>
+        
+        <fieldset>
+            <legend>Emergency Contact</legend>
+            <label for="emergencyName">Name:</label>
+            <input type="text" id="emergencyName" name="emergencyName" maxlength="64" required>
+            
+            <label for="emergencyRelationship">Relationship:</label>
+            <input type="text" id="emergencyRelationship" name="emergencyRelationship" maxlength="64" required>
+            
+            <label for="emergencyContactNumber">Contact Number:</label>
+            <input type="text" id="emergencyContactNumber" name="emergencyContactNumber" maxlength="20" required pattern="\d{4}-\d{3}-\d{4}" placeholder="0912-345-6789">
+        </fieldset>
+        
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" maxlength="64" required>
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" maxlength="64" required>
+        
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" maxlength="64" required>
+        <div id="passwordError" class="error-message"></div>
+        
+        <button type="submit">Submit</button>
+    </form>
+    <script src="script.js"></script>
+</body>
+</html>
